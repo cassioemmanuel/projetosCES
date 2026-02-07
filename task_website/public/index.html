@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Tarefas</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Controle de Tarefas</h1>
+
+    <!-- Camada de entrada de tarefas -->
+    <section id="task-input-section" class="section">
+      <h2>Nova Tarefa</h2>
+      <form id="task-form">
+        <div class="form-group">
+          <label for="task-title">Descrição da tarefa</label>
+          <input type="text" id="task-title" placeholder="O que precisa ser feito?" required>
+        </div>
+        <div class="form-group">
+          <label for="task-deadline">Prazo</label>
+          <input type="date" id="task-deadline" required>
+        </div>
+        <button type="submit" id="btn-add">Adicionar Tarefa</button>
+      </form>
+    </section>
+
+    <!-- Camada de listagem de tarefas -->
+    <section id="task-list-section" class="section">
+      <h2>Minhas Tarefas</h2>
+      <div id="filter-bar">
+        <button class="filter-btn active" data-filter="all">Todas</button>
+        <button class="filter-btn" data-filter="pending">Pendentes</button>
+        <button class="filter-btn" data-filter="completed">Concluídas</button>
+      </div>
+      <div id="task-list"></div>
+      <p id="empty-message" class="hidden">Nenhuma tarefa encontrada.</p>
+    </section>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
